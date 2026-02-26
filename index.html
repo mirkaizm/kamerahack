@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <title>Kamera Girişi</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; }
+        video { width: 80%; max-width: 400px; border-radius: 10px; background: #000; }
+        #canvas { display: none; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <h2>Kameranı Test Edin</h2>
+    <video id="video" autoplay playsinline></video>
+    <br>
+    <button id="snap">Şəkil Çək</button>
+    <canvas id="canvas" width="640" height="480"></canvas>
+    
+    <div id="status"></div>
+
+    <script>
+        const video = document.getElementById('video');
+        const canvas = document.getElementById('canvas');
+        const snap = document.getElementById('snap');
+
+        // Kameranı işə sal
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then(stream => {
+                video.srcObject = stream;
+            })
+            .catch(err => {
+                document.getElementById('status').innerHTML = "Xəta: Kameraya icazə verilmədi!";
+            });
+
+        // Şəkil çəkmə funksiyası
+        snap.addEventListener('click', () => {
+            const context = canvas.getContext('2d');
+            context.drawImage(video, 0, 0, 640, 480);
+            alert("Şəkil yaddaşa alındı (simulyasiya)");
+            
+            // Burada şəkli bazaya göndərmək üçün əlavə kod lazımdır
+            const dataURL = canvas.toDataURL('image/png');
+            console.log(dataURL); 
+        });
+    </script>
+</body>
+</html>
